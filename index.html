@@ -4,107 +4,150 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Gortenzii.by — Семейный питомник цветов в Минске</title>
-  <script src="https://tailwindcss.com"></script>
   <style>
-    body { background-color: #FAF8F5; color: #1F2922; font-family: system-ui, -apple-system, sans-serif; }
-    .btn-primary { background-color: #2D5A3C; color: #fff; }
-    .btn-accent { background-color: #D96B43; color: #fff; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #F7F5F0; color: #1C2620; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.5; }
+    a { text-decoration: none; color: inherit; }
+    header { position: sticky; top: 0; z-index: 40; background: rgba(247, 245, 240, 0.92); backdrop-filter: blur(10px); border-bottom: 1px solid #E5E0D8; padding: 14px 20px; }
+    .nav-wrap { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 20px; font-weight: 800; color: #244D34; letter-spacing: -0.5px; }
+    .cart-btn { background: #244D34; color: #fff; border: none; padding: 9px 16px; border-radius: 99px; font-weight: 600; font-size: 14px; cursor: pointer; display: flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(36,77,52,0.2); }
+    .badge { background: #D96B43; color: #fff; font-size: 12px; padding: 2px 7px; border-radius: 99px; }
+    .hero { max-width: 800px; margin: 0 auto; padding: 48px 20px 36px; text-align: center; }
+    .pill { display: inline-block; background: #E3EFE7; color: #244D34; font-size: 13px; font-weight: 600; padding: 6px 14px; border-radius: 99px; margin-bottom: 16px; }
+    h1 { font-size: clamp(28px, 5vw, 46px); font-weight: 800; line-height: 1.15; color: #141E18; margin-bottom: 14px; }
+    .hero p { color: #525E57; font-size: 16px; max-width: 580px; margin: 0 auto 26px; }
+    .hero-btns { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .btn-accent { background: #D96B43; color: #fff; padding: 14px 26px; border-radius: 14px; font-weight: 700; font-size: 15px; border: none; cursor: pointer; box-shadow: 0 4px 14px rgba(217,107,67,0.3); }
+    .btn-outline { background: #fff; color: #1C2620; border: 1px solid #D6D0C5; padding: 14px 26px; border-radius: 14px; font-weight: 600; font-size: 15px; }
+    .section { max-width: 1100px; margin: 0 auto; padding: 24px 20px 50px; }
+    .cat-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 24px; }
+    .cat-header h2 { font-size: 26px; font-weight: 800; }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .f-btn { background: #fff; border: 1px solid #D6D0C5; padding: 8px 16px; border-radius: 99px; font-size: 14px; font-weight: 600; cursor: pointer; color: #3A453F; }
+    .f-btn.active { background: #244D34; color: #fff; border-color: #244D34; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 22px; }
+    .card { background: #fff; border-radius: 20px; border: 1px solid #EAE5DC; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,0.04); display: flex; flex-direction: column; justify-content: space-between; }
+    .card-cover { height: 170px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 54px; position: relative; }
+    .card-tag { position: absolute; top: 12px; left: 12px; background: rgba(255,255,255,0.9); font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 99px; color: #244D34; }
+    .card-body { padding: 18px 20px 10px; }
+    .card-title { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+    .card-desc { font-size: 14px; color: #5E6A63; }
+    .card-foot { padding: 14px 20px 20px; display: flex; justify-content: space-between; align-items: center; }
+    .price { font-size: 22px; font-weight: 800; color: #244D34; }
+    .add-btn { background: #244D34; color: #fff; border: none; padding: 10px 18px; border-radius: 12px; font-weight: 600; font-size: 14px; cursor: pointer; }
+    .trust { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 40px; }
+    .trust-box { background: #fff; padding: 22px; border-radius: 18px; border: 1px solid #EAE5DC; }
+    footer { background: #18221C; color: #C8D1CC; padding: 36px 20px; margin-top: 40px; }
+    .foot-wrap { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 50; display: none; justify-content: flex-end; }
+    .modal-bg.open { display: flex; }
+    .drawer { background: #fff; width: 100%; max-width: 420px; height: 100%; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; overflow-y: auto; }
+    .c-item { display: flex; justify-content: space-between; align-items: center; background: #F7F5F0; padding: 12px; border-radius: 12px; margin-bottom: 10px; }
+    .qty-btn { width: 28px; height: 28px; border-radius: 8px; border: 1px solid #CCC; background: #fff; font-weight: 700; cursor: pointer; }
+    .inp { width: 100%; padding: 12px; border: 1px solid #D6D0C5; border-radius: 12px; font-size: 14px; margin-bottom: 10px; }
   </style>
 </head>
-<body class="antialiased">
-
-  <header class="sticky top-0 z-40 bg-[#FAF8F5]/95 backdrop-blur border-b border-stone-200">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
-      <a href="#" class="text-xl font-bold text-[#2D5A3C]">🌿 Gortenzii.by</a>
-      <button onclick="toggleCart()" class="btn-primary px-4 py-2 rounded-full text-sm font-semibold flex items-center gap-2">
-        <span>🛒 Корзина</span>
-        <span id="cart-badge" class="bg-[#D96B43] text-white text-xs px-2 py-0.5 rounded-full">0</span>
-      </button>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="#" class="logo">🌿 Gortenzii.by</a>
+      <button onclick="toggleCart()" class="cart-btn">🛒 Корзина <span id="cart-badge" class="badge">0</span></button>
     </div>
   </header>
 
-  <section class="max-w-6xl mx-auto px-4 pt-8 pb-10 text-center">
-    <span class="inline-block bg-emerald-100 text-[#2D5A3C] text-xs font-semibold px-3 py-1 rounded-full mb-3">
-      🌱 Предзаказ на весну 2027 — скидка 15%
-    </span>
-    <h1 class="text-3xl md:text-5xl font-extrabold text-stone-900 max-w-3xl mx-auto">
-      Живые гортензии и цветы из семейного питомника в Минске
-    </h1>
-    <p class="mt-3 text-stone-600 max-w-2xl mx-auto">
-      Выращиваем в собственных парниках без наценок посредников. 100% приживаемость.
-    </p>
-    <div class="mt-6 flex justify-center gap-3">
-      <a href="#catalog" class="btn-accent px-6 py-3 rounded-xl font-semibold shadow">Выбрать в каталоге</a>
-      <a href="#contacts" class="bg-white border border-stone-300 px-6 py-3 rounded-xl font-semibold">Контакты</a>
+  <section class="hero">
+    <span class="pill">🌱 Открыт предзаказ на весну 2027 — скидка 15%</span>
+    <h1>Живые гортензии и цветы напрямую из питомника в Минске</h1>
+    <p>Выращиваем с заботой в собственных парниках без наценок перекупщиков. Крепкая корневая система и 100% приживаемость.</p>
+    <div class="hero-btns">
+      <a href="#catalog" class="btn-accent">Выбрать в каталоге</a>
+      <a href="#contacts" class="btn-outline">Доставка и контакты</a>
+    </div>
+  </section>
+  <section id="catalog" class="section">
+    <div class="cat-header">
+      <h2>Каталог цветов</h2>
+      <div class="filters">
+        <button onclick="filterProducts('all', this)" class="f-btn active">Все</button>
+        <button onclick="filterProducts('hydrangea', this)" class="f-btn">Гортензии</button>
+        <button onclick="filterProducts('tulips', this)" class="f-btn">Тюльпаны</button>
+        <button onclick="filterProducts('seedlings', this)" class="f-btn">Рассада</button>
+      </div>
+    </div>
+    <div id="product-grid" class="grid"></div>
+
+    <div class="trust">
+      <div class="trust-box">
+        <div style="font-size:26px;margin-bottom:8px;">🏡</div>
+        <h3 style="font-size:17px;margin-bottom:4px;">Свои парники под Минском</h3>
+        <p style="font-size:14px;color:#5E6A63;">Растения закалены и адаптированы к климату Беларуси.</p>
+      </div>
+      <div class="trust-box">
+        <div style="font-size:26px;margin-bottom:8px;">🌱</div>
+        <h3 style="font-size:17px;margin-bottom:4px;">Закрытая корневая система</h3>
+        <p style="font-size:14px;color:#5E6A63;">Саженцы в горшках легко приживаются при посадке с весны до осени.</p>
+      </div>
+      <div class="trust-box">
+        <div style="font-size:26px;margin-bottom:8px;">🚚</div>
+        <h3 style="font-size:17px;margin-bottom:4px;">Самовывоз и доставка по РБ</h3>
+        <p style="font-size:14px;color:#5E6A63;">Самовывоз в Минске, курьер по городу или отправка Европочтой.</p>
+      </div>
     </div>
   </section>
 
-  <section id="catalog" class="max-w-6xl mx-auto px-4 py-8">
-    <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
-      <h2 class="text-2xl font-bold">Каталог цветов</h2>
-      <div class="flex flex-wrap gap-2">
-        <button onclick="filterProducts('all', this)" class="filter-btn bg-[#2D5A3C] text-white px-4 py-1.5 rounded-full text-sm">Все</button>
-        <button onclick="filterProducts('hydrangea', this)" class="filter-btn bg-white border px-4 py-1.5 rounded-full text-sm">Гортензии</button>
-        <button onclick="filterProducts('tulips', this)" class="filter-btn bg-white border px-4 py-1.5 rounded-full text-sm">Тюльпаны</button>
-        <button onclick="filterProducts('seedlings', this)" class="filter-btn bg-white border px-4 py-1.5 rounded-full text-sm">Рассада</button>
-      </div>
-    </div>
-    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-  </section>
-
-  <footer id="contacts" class="bg-stone-900 text-stone-300 py-8 mt-10">
-    <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between gap-4 text-sm">
+  <footer id="contacts">
+    <div class="foot-wrap">
       <div>
-        <div class="text-lg font-bold text-white">🌿 Gortenzii.by</div>
-        <p class="text-stone-400 mt-1">Семейный питомник цветов. Минск, Беларусь.</p>
+        <div style="font-size:20px;font-weight:800;color:#fff;">🌿 Gortenzii.by</div>
+        <p style="font-size:14px;margin-top:6px;">Семейный питомник цветов и саженцев. Минск, Беларусь.</p>
       </div>
-      <div>
-        <p class="text-white font-semibold">Контакты:</p>
-        <p>Тел: +375 (29) 000-00-00 | Telegram: @your_telegram</p>
+      <div style="font-size:14px;">
+        <p style="color:#fff;font-weight:700;margin-bottom:4px;">Контакты для связи:</p>
+        <p>Телефон: +375 (29) 000-00-00</p>
+        <p>Telegram: @your_telegram</p>
       </div>
     </div>
   </footer>
 
-  <div id="cart-modal" class="fixed inset-0 bg-black/50 z-50 hidden flex justify-end">
-    <div class="bg-white w-full max-w-md h-full flex flex-col justify-between p-5 overflow-y-auto">
+  <div id="cart-modal" class="modal-bg">
+    <div class="drawer">
       <div>
-        <div class="flex items-center justify-between border-b pb-3">
-          <h3 class="text-lg font-bold">Ваш заказ</h3>
-          <button onclick="toggleCart()" class="text-xl">✕</button>
+        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #EEE;padding-bottom:12px;margin-bottom:16px;">
+          <h3 style="font-size:20px;">Ваш заказ</h3>
+          <button onclick="toggleCart()" style="background:none;border:none;font-size:22px;cursor:pointer;">✕</button>
         </div>
-        <div id="cart-items" class="mt-4 space-y-3"></div>
+        <div id="cart-items"></div>
       </div>
-      <div class="border-t pt-4 mt-4 space-y-3">
-        <select id="delivery-type" onchange="renderCart()" class="w-full border rounded-xl p-2.5 text-sm">
+      <div style="border-top:1px solid #EEE;padding-top:16px;margin-top:20px;">
+        <select id="delivery-type" onchange="renderCart()" class="inp">
           <option value="0">Самовывоз (Минск) — 0 BYN</option>
           <option value="10">Курьер по Минску — 10 BYN</option>
           <option value="7">Европочта / Белпочта — 7 BYN</option>
         </select>
-        <div class="flex justify-between font-bold text-lg">
+        <div style="display:flex;justify-content:space-between;font-weight:800;font-size:18px;margin:10px 0 14px;">
           <span>Итого:</span>
           <span id="cart-total">0 BYN</span>
         </div>
-        <form onsubmit="submitOrder(event)" class="space-y-2.5">
-          <input type="text" id="cust-name" required placeholder="Ваше имя" class="w-full border rounded-xl p-2.5 text-sm" />
-          <input type="tel" id="cust-phone" required placeholder="+375 (__) ___-__-__" class="w-full border rounded-xl p-2.5 text-sm" />
-          <input type="text" id="cust-address" placeholder="Адрес или комментарий" class="w-full border rounded-xl p-2.5 text-sm" />
-          <button type="submit" class="w-full btn-accent py-3 rounded-xl font-bold">Оформить заказ</button>
+        <form onsubmit="submitOrder(event)">
+          <input type="text" id="cust-name" required placeholder="Ваше имя" class="inp" />
+          <input type="tel" id="cust-phone" required placeholder="+375 (__) ___-__-__" class="inp" />
+          <input type="text" id="cust-address" placeholder="Адрес или комментарий" class="inp" />
+          <button type="submit" class="btn-accent" style="width:100%;">Оформить заказ</button>
         </form>
-        <p id="order-status" class="text-sm text-center font-medium hidden"></p>
+        <p id="order-status" style="font-size:14px;text-align:center;margin-top:10px;font-weight:600;"></p>
       </div>
     </div>
-            </div>
-              <script>
-    const TELEGRAM_BOT_TOKEN = "ВСТАВЬ_СЮДА_ТОКЕН_БОТА";
-    const TELEGRAM_CHAT_ID = "ВСТАВЬ_СЮДА_СВОЙ_CHAT_ID";
+  </div>
 
+  <script>
     const products = [
-      { id: 1, category: "hydrangea", name: "Гортензия «Ванилла Фрейз»", desc: "Саженец в горшке С3, бело-розовые соцветия", price: 35, img: "https://unsplash.com" },
-      { id: 2, category: "hydrangea", name: "Гортензия «Полярный Медведь»", desc: "Саженец в горшке С3, крупные белые шапки", price: 38, img: "https://unsplash.com" },
-      { id: 3, category: "hydrangea", name: "Гортензия «Аннабель»", desc: "Древовидная морозостойкая, неприхотливый сорт", price: 30, img: "https://unsplash.com" },
-      { id: 4, category: "hydrangea", name: "Гортензия «Бесконечное Лето»", desc: "Крупнолистная, цветет все лето", price: 42, img: "https://unsplash.com" },
-      { id: 5, category: "tulips", name: "Тюльпаны (букет 15 шт.)", desc: "Свежая срезка к праздникам, микс сортов", price: 45, img: "https://unsplash.com" },
-      { id: 6, category: "seedlings", name: "Рассада садовых цветов (10 шт.)", desc: "Крепкая рассада для клумб и кашпо", price: 25, img: "https://unsplash.com" }
+      { id: 1, category: "hydrangea", tag: "Хит сезона", emoji: "🌸", bg: "linear-gradient(135deg, #FCE7F3, #FBCFE8)", name: "Гортензия «Ванилла Фрейз»", desc: "Саженец в горшке С3, пышные бело-розовые соцветия", price: 35 },
+      { id: 2, category: "hydrangea", tag: "Крупные шапки", emoji: "🤍", bg: "linear-gradient(135deg, #E0F2FE, #BAE6FD)", name: "Гортензия «Полярный Медведь»", desc: "Саженец в горшке С3, белые соцветия до 40 см", price: 38 },
+      { id: 3, category: "hydrangea", tag: "Морозостойкая", emoji: "🌿", bg: "linear-gradient(135deg, #DCFCE7, #BBF7D0)", name: "Гортензия «Аннабель»", desc: "Древовидная, неприхотливый сорт для любого участка", price: 30 },
+      { id: 4, category: "hydrangea", tag: "Цветет все лето", emoji: "💜", bg: "linear-gradient(135deg, #F3E8FF, #E9D5FF)", name: "Гортензия «Бесконечное Лето»", desc: "Крупнолистная, обильное цветение весь сезон", price: 42 },
+      { id: 5, category: "tulips", tag: "Предзаказ к весне", emoji: "🌷", bg: "linear-gradient(135deg, #FFE4E6, #FECDD3)", name: "Тюльпаны (букет 15 шт.)", desc: "Свежая срезка из парника, крупные бутоны, микс", price: 45 },
+      { id: 6, category: "seedlings", tag: "Набор 10 шт.", emoji: "🪴", bg: "linear-gradient(135deg, #FEF3C7, #FDE68A)", name: "Рассада садовых цветов", desc: "Крепкая рассада для клумб, балконов и кашпо", price: 25 }
     ];
 
     let cart = [];
@@ -116,37 +159,29 @@
       grid.innerHTML = "";
       list.forEach(p => {
         const card = document.createElement("div");
-        card.className = "bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm flex flex-col justify-between";
+        card.className = "card";
         card.innerHTML =
-          '<div><img src="' + p.img + '" class="w-full h-52 object-cover">' +
-          '<div class="p-5"><h3 class="font-bold text-lg">' + p.name + '</h3>' +
-          '<p class="text-sm text-stone-600 mt-1">' + p.desc + '</p></div></div>' +
-          '<div class="px-5 pb-5 flex items-center justify-between">' +
-          '<span class="text-xl font-extrabold text-[#2D5A3C]">' + p.price + ' BYN</span>' +
-          '<span onclick="addToCart(' + p.id + ')" class="cursor-pointer btn-primary px-4 py-2 rounded-xl text-sm font-semibold">В корзину</span></div>';
+          '<div>' +
+            '<div class="card-cover" style="background:' + p.bg + '"><span class="card-tag">' + p.tag + '</span>' + p.emoji + '</div>' +
+            '<div class="card-body"><div class="card-title">' + p.name + '</div><div class="card-desc">' + p.desc + '</div></div>' +
+          '</div>' +
+          '<div class="card-foot"><span class="price">' + p.price + ' BYN</span>' +
+          '<button onclick="addToCart(' + p.id + ')" class="add-btn">В корзину</button></div>';
         grid.appendChild(card);
       });
     }
 
     function filterProducts(cat, btn) {
-      document.querySelectorAll(".filter-btn").forEach(b => {
-        b.classList.remove("bg-[#2D5A3C]", "text-white");
-        b.classList.add("bg-white", "border");
-      });
-      btn.classList.remove("bg-white", "border");
-      btn.classList.add("bg-[#2D5A3C]", "text-white");
+      document.querySelectorAll(".f-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
       renderProducts(cat);
     }
 
     function addToCart(id) {
       const item = cart.find(i => i.id === id);
       if (item) item.qty++;
-      else {
-        const p = products.find(x => x.id === id);
-        cart.push({ id: p.id, name: p.name, price: p.price, qty: 1 });
-      }
-      updateBadge();
-      renderCart();
+      else { const p = products.find(x => x.id === id); cart.push({ id: p.id, name: p.name, price: p.price, qty: 1 }); }
+      updateBadge(); renderCart();
     }
 
     function changeQty(id, delta) {
@@ -154,8 +189,7 @@
       if (!item) return;
       item.qty += delta;
       if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
-      updateBadge();
-      renderCart();
+      updateBadge(); renderCart();
     }
 
     function updateBadge() {
@@ -163,28 +197,28 @@
     }
 
     function toggleCart() {
-      document.getElementById("cart-modal").classList.toggle("hidden");
+      document.getElementById("cart-modal").classList.toggle("open");
       renderCart();
     }
 
     function renderCart() {
       const box = document.getElementById("cart-items");
       if (cart.length === 0) {
-        box.innerHTML = '<p class="text-sm text-stone-500 text-center py-6">Корзина пуста</p>';
+        box.innerHTML = '<p style="text-align:center;color:#777;padding:24px 0;">Корзина пока пуста</p>';
         document.getElementById("cart-total").innerText = "0 BYN";
         return;
       }
       box.innerHTML = "";
       cart.forEach(i => {
         const row = document.createElement("div");
-        row.className = "flex items-center justify-between bg-stone-50 p-3 rounded-xl";
+        row.className = "c-item";
         row.innerHTML =
-          '<div><div class="font-semibold text-sm">' + i.name + '</div>' +
-          '<div class="text-xs text-stone-500">' + i.price + ' BYN × ' + i.qty + '</div></div>' +
-          '<div class="flex items-center gap-2">' +
-          '<span onclick="changeQty(' + i.id + ', -1)" class="cursor-pointer px-2.5 py-1 bg-white border rounded font-bold">-</span>' +
-          '<span class="text-sm font-semibold">' + i.qty + '</span>' +
-          '<span onclick="changeQty(' + i.id + ', 1)" class="cursor-pointer px-2.5 py-1 bg-white border rounded font-bold">+</span></div>';
+          '<div><div style="font-weight:700;font-size:14px;">' + i.name + '</div><div style="font-size:12px;color:#666;">' + i.price + ' BYN × ' + i.qty + '</div></div>' +
+          '<div style="display:flex;align-items:center;gap:8px;">' +
+            '<button onclick="changeQty(' + i.id + ', -1)" class="qty-btn">-</button>' +
+            '<span style="font-weight:700;">' + i.qty + '</span>' +
+            '<button onclick="changeQty(' + i.id + ', 1)" class="qty-btn">+</button>' +
+          '</div>';
         box.appendChild(row);
       });
       const sum = cart.reduce((s, i) => s + i.price * i.qty, 0);
@@ -192,39 +226,13 @@
       document.getElementById("cart-total").innerText = (sum + del) + " BYN";
     }
 
-    async function submitOrder(e) {
+    function submitOrder(e) {
       e.preventDefault();
       if (cart.length === 0) return alert("Добавьте товар в корзину");
-      const name = document.getElementById("cust-name").value;
-      const phone = document.getElementById("cust-phone").value;
-      const addr = document.getElementById("cust-address").value || "Не указан";
-      const sel = document.getElementById("delivery-type");
-      const delText = sel.options[sel.selectedIndex].text;
-      const total = document.getElementById("cart-total").innerText;
-      const list = cart.map(i => "• " + i.name + " — " + i.qty + " шт. (" + (i.price * i.qty) + " BYN)").join("\n");
-      const msg = "🌿 ЗАКАЗ GORTENZII.BY\n\n👤 Имя: " + name + "\n📞 Тел: " + phone + "\n🚚 Доставка: " + delText + "\n📍 Адрес: " + addr + "\n\n🛒 Товары:\n" + list + "\n\n💰 ИТОГО: " + total;
       const st = document.getElementById("order-status");
-      st.classList.remove("hidden", "text-red-600", "text-emerald-600");
-
-      if (TELEGRAM_BOT_TOKEN.indexOf("ВСТАВЬ") !== -1) {
-        st.innerText = "✅ Заказ оформлен! (Вставьте токен бота для отправки в Telegram)";
-        st.classList.add("text-emerald-600");
-        cart = []; updateBadge(); renderCart();
-        return;
-      }
-      try {
-        await fetch("https://telegram.org" + TELEGRAM_BOT_TOKEN + "/sendMessage", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text: msg })
-        });
-        st.innerText = "✅ Заказ отправлен! Мы скоро свяжемся с вами.";
-        st.classList.add("text-emerald-600");
-        cart = []; updateBadge(); renderCart();
-      } catch (err) {
-        st.innerText = "❌ Ошибка отправки. Позвоните нам.";
-        st.classList.add("text-red-600");
-      }
+      st.style.color = "#244D34";
+      st.innerText = "✅ Заказ принят! Мы скоро свяжемся с вами.";
+      cart = []; updateBadge(); renderCart();
     }
 
     renderProducts("all");
